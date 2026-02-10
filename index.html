@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Okul Digital Signage</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;user-select:none}
+body{
+  width:1920px;height:1080px;overflow:hidden;color:#fff;
+  background:linear-gradient(120deg,#141e30,#243b55,#1b2735);
+  background-size:400% 400%;animation:bg 30s ease infinite;
+}
+@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+.topbar{
+  position:absolute;top:0;left:0;right:0;height:90px;
+  display:flex;align-items:center;justify-content:center;
+  gap:120px;font-size:38px;font-weight:600;
+  background:rgba(0,0,0,.35);backdrop-filter:blur(12px);z-index:5
+}
+.topbar span{opacity:.35;cursor:pointer;padding:10px 30px;border-radius:12px;transition:.3s}
+.topbar .active{opacity:1;color:#7fe7ff;background:rgba(255,255,255,.08)}
+
+.screen{
+  position:absolute;inset:90px 0 0 0;padding:25px;
+  display:grid;gap:22px;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:repeat(8,1fr);
+  opacity:0;pointer-events:none;transition:.6s
+}
+.show{opacity:1;pointer-events:auto}
+
+.panel{
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(25px);
+  border-radius:24px;
+  border:1px solid rgba(255,255,255,.18);
+  padding:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
+}
+
+h1{font-size:42px}
+h2{font-size:26px;color:#7fe7ff;margin-bottom:6px}
+.big{font-size:58px;font-weight:800}
+.mid{font-size:28px}
+.small{font-size:20px}
+
+.tickerRow{overflow:hidden;height:48px;position:relative}
+.tickerRow span{
+ position:absolute;white-space:nowrap;font-size:26px;
+ animation:ticker 40s linear infinite
+}
+@keyframes ticker{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+
+.duyuruBox{height:140px;overflow:hidden;position:relative}
+.duyuruBox div{
+ position:absolute;width:100%;
+ animation:duyuru 22s linear infinite;font-size:22px
+}
+@keyframes duyuru{0%{top:0}100%{top:-280px}}
+
+.flash{animation:flash 1s ease 3}
+@keyframes flash{0%,100%{opacity:1}50%{opacity:.2}}
+
+.derste body{background:linear-gradient(120deg,#3a0f0f,#1b2735)}
+.teneffus body{background:linear-gradient(120deg,#0f3a1f,#1b2735)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+ <span id="pBtn">PANO</span>
+ <span id="kBtn">KORİDOR</span>
+ <span id="sBtn">SINIF</span>
+</div>
+
+<!-- ================= PANO ================= -->
+<section id="pano" class="screen show">
+
+<div class="panel" style="grid-column:1/13;grid-row:1/2;text-align:center">
+  <div class="big">ATATÜRK ANADOLU LİSESİ</div>
+  <div id="clock" class="mid"></div>
+</div>
+
+<div class="panel" style="grid-column:1/4;grid-row:2/4">
+  <h2>Hava Durumu</h2>
+  <div class="big">☀️ 24°C</div>
+</div>
+
+<div class="panel" style="grid-column:4/8;grid-row:2/4">
+  <h2>Nöbetçi Öğretmen</h2>
+  <div class="mid">Ayşe Yılmaz</div>
+  <h2>Günün Yemeği</h2>
+  <div class="small">Kuru fasulye • Pilav • Ayran</div>
+</div>
+
+<div class="panel" style="grid-column:8/13;grid-row:2/5">
+  <h2>📢 Duyurular</h2>
+  <div class="duyuruBox">
+    <div>
+      Veli toplantısı Perşembe günü<br>
+      Deneme sonuçları açıklandı<br>
+      Gezi izin belgeleri teslim edilmeli<br>
+      Spor turnuvası başvuruları başladı
+    </div>
+  </div>
+</div>
+
+<div class="panel" style="grid-column:1/8;grid-row:4/6">
+  <h2>🎂 Doğum Günü Olanlar</h2>
+  <div class="small">Elif Demir (Öğrenci) • Ahmet Kaya (Öğretmen)</div>
+  <h2>🏆 Başarı Panosu</h2>
+  <div class="small">Dilek Almış - Olimpiyat 1.si • Berfin Tayar - Kompozisyon Ödülü</div>
+</div>
+
+<div class="panel" style="grid-column:8/13;grid-row:5/6">
+  <h2>📅 Tarihte Bugün</h2>
+  <div class="small">1921 - İstiklal Marşı kabul edildi.</div>
+</div>
+
+<div class="panel tickerRow" style="grid-column:1/13;grid-row:8/9">
+  <span>Haftanın kelimesi: AZİM • Okul birincimiz: Zeynep Aras • Başarı bir yolculuktur</span>
+</div>
+
+</section>
+
+<!-- ================= KORİDOR ================= -->
+<section id="koridor" class="screen">
+
+<div class="panel" style="grid-column:1/13;grid-row:1/2"><h1>KAT YÖNETİM EKRANI</h1></div>
+
+<div class="panel" style="grid-column:1/9;grid-row:2/7">
+<table style="width:100%;font-size:22px">
+<tr><th>Sınıf</th><th>Durum</th><th>Öğretmen</th><th>Ders</th></tr>
+<tr><td>9A</td><td class="durum"></td><td>Ahmet Demir</td><td>Matematik</td></tr>
+<tr><td>9B</td><td class="durum"></td><td>Ayşe Yılmaz</td><td>Türkçe</td></tr>
+<tr><td>10A</td><td class="durum"></td><td>Fatma Kaya</td><td>Tarih</td></tr>
+<tr><td>11C</td><td class="durum"></td><td>Mehmet Can</td><td>Kimya</td></tr>
+</table>
+</div>
+
+<div class="panel" style="grid-column:9/13;grid-row:2/4;text-align:center">
+<h2>Kalan Süre</h2>
+<div id="geriSayim" class="big"></div>
+</div>
+
+<div class="panel tickerRow" style="grid-column:1/13;grid-row:8/9">
+  <span>Sessiz olunuz • Koridorlarda koşmayınız • Sınav olan sınıflara dikkat</span>
+</div>
+
+</section>
+
+<!-- ================= SINIF ================= -->
+<section id="sinif" class="screen">
+
+<div class="panel" style="grid-column:1/13;grid-row:1/2;text-align:center">
+  <div class="big">9-A SINIFI</div>
+</div>
+
+<div class="panel" style="grid-column:1/7;grid-row:2/6">
+  <h2>Şu Anki Ders</h2>
+  <div id="dersAdi" class="big">Matematik</div>
+  <div class="mid">Öğretmen: Ahmet Demir</div>
+  <div id="sinifSure" class="big"></div>
+</div>
+
+<div class="panel tickerRow" style="grid-column:1/13;grid-row:8/9">
+  <span>Ödev: Sayfa 120 • Yarın kısa sınav var • Sınıf temiz tutulmalı</span>
+</div>
+
+</section>
+
+<script>
+const pBtn=document.getElementById("pBtn");
+const kBtn=document.getElementById("kBtn");
+const sBtn=document.getElementById("sBtn");
+
+function show(id,btn){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('show'));
+ document.getElementById(id).classList.add('show');
+ document.querySelectorAll('.topbar span').forEach(s=>s.classList.remove('active'));
+ btn.classList.add('active');
+}
+pBtn.onclick=()=>show("pano",pBtn);
+kBtn.onclick=()=>show("koridor",kBtn);
+sBtn.onclick=()=>show("sinif",sBtn);
+pBtn.click();
+
+setInterval(()=>clock.innerText=new Date().toLocaleString('tr-TR'),1000);
+
+const zil=[["08:30","09:10"],["09:20","10:00"],["10:10","10:50"],["11:00","11:40"],["12:20","13:00"],["13:10","13:50"],["14:00","14:40"],["14:50","15:30"]];
+
+let lastState="";
+function kontrol(){
+ const n=new Date();
+ const m=n.getHours()*60+n.getMinutes();
+ const s=n.getSeconds();
+ let state="Teneffüs",kalan=0;
+
+ for(let z of zil){
+  let [sh,sm]=z[0].split(":").map(Number);
+  let [eh,em]=z[1].split(":").map(Number);
+  let a=sh*60+sm,b=eh*60+em;
+  if(m>=a && m<=b){state="Derste";kalan=(b*60)-(m*60+s)}
+ }
+
+ const dk=Math.floor(kalan/60);
+ const sn=kalan%60;
+ geriSayim.innerText=`${state} • ${dk} dk ${sn} sn`;
+ sinifSure.innerText=`${dk} dk ${sn} sn`;
+
+ if(state!==lastState){
+  document.body.classList.add('flash');
+  setTimeout(()=>document.body.classList.remove('flash'),2000);
+  lastState=state;
+ }
+}
+setInterval(kontrol,1000);
+</script>
+
+</body>
+</html>
